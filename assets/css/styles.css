@@ -429,3 +429,49 @@ header.site .brand img{transition:height .25s}
   .utility .lead-msg::before{margin-top:7px;flex:none}
   .utility a{flex:none;font-size:12.5px}
 }
+
+.mobile-lead {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  /* 1. Ocultar la franja oscura superior */
+  .utility {
+    display: none;
+  }
+
+  /* 2. Mantener el header en una sola línea y con su altura original */
+  header.site .wrap {
+    height: var(--head-h); /* Mantiene la altura original */
+    flex-wrap: nowrap;     /* Todo en una sola fila */
+    justify-content: space-between;
+    gap: 12px;             /* Espacio entre logo, texto y botón */
+  }
+
+  /* 3. El logo no se encoge */
+  .brand {
+    order: 1;
+    flex: none;            
+    margin-right: 0;
+  }
+
+  /* 4. El texto va en el medio, ocupa el espacio disponible */
+  .mobile-lead {
+    display: block;
+    order: 2;
+    flex: 1;               /* Toma todo el ancho sobrante */
+    margin: 0;
+    font-size: 11.5px;     /* Letra pequeña para que quepa */
+    line-height: 1.3;
+    color: var(--blue);
+    font-weight: 600;
+    text-align: left;      /* Alineado a la izquierda o centro, como prefieras */
+  }
+
+  /* 5. El botón de menú va a la derecha */
+  .nav-toggle {
+    order: 3;
+    flex: none;
+    margin-left: 0;
+  }
+}
